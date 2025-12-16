@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIZ AND SHE Construction - Building Excellence Since 1998</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --dark: #1A1A1A;
+            --concrete: #E5E5E5;
+            --steel: #4A4A4A;
+            --warning: #FFD700;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: var(--dark);
+            color: var(--concrete);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--concrete);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 107, 0, 0.03) 2px,
+                    rgba(255, 107, 0, 0.03) 4px
+                );
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 7rem;
+            line-height: 0.9;
+            color: var(--white);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-size: 8rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--concrete);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--primary);
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--dark) 0px,
+                var(--dark) 20px,
+                var(--warning) 20px,
+                var(--warning) 40px
+            );
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--dark);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 2rem;
+            background: var(--dark);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--steel);
+            margin-bottom: 5rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #2D2D2D 0%, #1A1A1A 100%);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            opacity: 0.1;
+            transform: rotate(45deg) translate(50%, -50%);
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover::before {
+            transform: rotate(45deg) translate(30%, -30%) scale(1.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.3);
+        }
+
+        .service-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: var(--concrete);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 2rem;
+            background: #2D2D2D;
+        }
+
+        .project-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            background: var(--dark);
+            cursor: pointer;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--steel) 0%, var(--dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.1);
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.95), transparent);
+            transform: translateY(70%);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .project-info {
+            transform: translateY(0);
+        }
+
+        .project-info h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--concrete);
+            font-weight: 300;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: #2D2D2D;
+            border-left: 4px solid var(--primary);
+        }
+
+        .contact-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-item p {
+            color: var(--concrete);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .contact-item a {
+            color: var(--concrete);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #0D0D0D;
+            padding: 2rem;
+            text-align: center;
+            color: var(--steel);
+            border-top: 3px solid var(--primary);
+        }
+
+        footer p {
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .hero h1 span {
+                font-size: 5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">KIZ <span>AND SHE</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                Building
+                <span>Excellence</span>
+            </h1>
+            <p>Premium construction services with over 25 years of experience. From commercial developments to residential projects, we deliver quality that stands the test of time.</p>
+            <a href="#contact" class="cta-button">Start Your Project</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Expert Team Members</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive construction solutions for every need</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Commercial Construction</h3>
+                <p>From office buildings to retail spaces, we deliver commercial projects on time and on budget. Our team specializes in creating functional, modern spaces that drive business success.</p>
+            </div>
+            <div class="service-card">
+                <h3>Residential Building</h3>
+                <p>Custom homes and residential developments built with attention to detail and quality craftsmanship. We turn your dream home vision into reality with precision and care.</p>
+            </div>
+            <div class="service-card">
+                <h3>Renovations & Remodeling</h3>
+                <p>Transform existing spaces with our expert renovation services. Whether it's a complete overhaul or targeted improvements, we breathe new life into every project.</p>
+            </div>
+            <div class="service-card">
+                <h3>Project Management</h3>
+                <p>End-to-end project management ensuring seamless execution from planning to completion. We coordinate all aspects to deliver exceptional results efficiently.</p>
+            </div>
+            <div class="service-card">
+                <h3>Design-Build Services</h3>
+                <p>Integrated design and construction services streamline your project timeline. Our collaborative approach ensures your vision is realized efficiently and effectively.</p>
+            </div>
+            <div class="service-card">
+                <h3>Site Development</h3>
+                <p>Complete site preparation and development services including grading, utilities, and infrastructure. We prepare your land for successful construction projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Excellence in every build</p>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-image">COMMERCIAL</div>
+                <div class="project-info">
+                    <h3>Downtown Office Tower</h3>
+                    <p>12-story commercial complex featuring modern amenities and sustainable design elements. Completed 2024.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">RESIDENTIAL</div>
+                <div class="project-info">
+                    <h3>Oakwood Estates</h3>
+                    <p>Luxury residential development with 45 custom homes. Award-winning community design and construction.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">RENOVATION</div>
+                <div class="project-info">
+                    <h3>Heritage Building Restoration</h3>
+                    <p>Complete restoration of historic downtown building, preserving character while modernizing infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to start your next project? Contact us today for a consultation.</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+2348036907372">08036907372</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p><a href="mailto:saeedbello75@gmail.com">saeedbello75@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Office</h3>
+                    <p>Police House Estate Kurudu<br>Abuja, Nigeria</p>
+                </div>
+            </div>
+            
+            <a href="mailto:saeedbello75@gmail.com" class="cta-button" style="margin-top: 3rem;">Request a Quote</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 KIZ AND SHE Construction. All rights reserved. | Licensed & Insured<br>Design by Ahmed Bello</p>
+    </footer>
+</body>
+</html>
